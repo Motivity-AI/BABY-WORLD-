@@ -1,5 +1,5 @@
 /* Baby World offline app shell. Bump CACHE_NAME whenever shell assets change. */
-const CACHE_NAME = "baby-world-shell-v2";
+const CACHE_NAME = "baby-world-shell-v3";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./care-companion.js"];
 
 self.addEventListener("install", event => {

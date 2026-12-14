@@ -5,6 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f1">
+<meta name="description" content="عالم طفلي: متابعة أنشطة الطفل ونموه وتغذيته ونومه من الولادة حتى 24 شهراً.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
 <title>عالم طفلي | Baby World</title>
 <style>
 
@@ -320,12 +326,12 @@ function renderX(){ens();const D=todayKey(),days=[...Array(7)].map((_,i)=>{const
  $('sBtn').onclick=()=>{if(state.sleepTimer){state.sleeps.push({id:uid(),start:lt(new Date(state.sleepTimer)),end:lt(new Date())});state.sleepTimer=null}else state.sleepTimer=new Date().toISOString();save();renderX()};tick()}
 function tick(){const e=$('sClock');if(!e||!state.sleepTimer)return;const s=Math.floor((Date.now()-new Date(state.sleepTimer))/1000),f=n=>String(n).padStart(2,'0');e.textContent=f(Math.floor(s/3600))+':'+f(Math.floor(s%3600/60))+':'+f(s%60)}
 setInterval(tick,1000);
-function renderChart(){const el=$('wChart');$('wcT').textContent=t('مخطط الوزن مقابل متوسط WHO','Weight vs WHO median');const b=state.profile.birth,g=state.profile.gender;
+function renderChart(){const el=$('wChart');$('wcT').textContent=t('مخطط الوزن مع خط مرجعي توضيحي','Weight chart with an illustrative reference');const b=state.profile.birth,g=state.profile.gender;
  if(!b){el.innerHTML='<div class="empty">'+t('أضف تاريخ الميلاد وقياسات الوزن لعرض المخطط.','Add birth date and weight measurements to see the chart.')+'</div>';return}
  const md=g==='girl'?MED[1]:g==='boy'?MED[0]:MED[0].map((v,i)=>(v+MED[1][i])/2),X=m=>34+m/24*296,Y=w=>150-(w-2)/14*130;
  const pts=state.measurements.filter(x=>+x.weight>0).map(x=>({m:(new Date(x.date)-new Date(b))/2629800000,w:+x.weight})).filter(q=>q.m>=0&&q.m<=24&&q.w<20).sort((a,c)=>a.m-c.m);
  const ln=pts.map(q=>X(q.m).toFixed(1)+','+Y(q.w).toFixed(1)).join(' ');
- el.innerHTML=`<svg viewBox="0 0 340 175" style="width:100%;direction:ltr" role="img" aria-label="${t('مخطط الوزن','Weight chart')}"><g stroke="var(--line)" font-size="8" fill="var(--muted)">${[4,8,12,16].map(w=>`<line x1="34" x2="330" y1="${Y(w)}" y2="${Y(w)}"/><text x="2" y="${Y(w)+3}" stroke="none">${w} kg</text>`).join('')}${[0,6,12,18,24].map(m=>`<text x="${X(m)-4}" y="168" stroke="none">${m}</text>`).join('')}</g><polyline fill="none" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="2" points="${md.map((w,i)=>X(i).toFixed(1)+','+Y(w).toFixed(1)).join(' ')}"/>${pts.length>1?`<polyline fill="none" stroke="#456b55" stroke-width="2.5" points="${ln}"/>`:''}${pts.map(q=>`<circle cx="${X(q.m)}" cy="${Y(q.w)}" r="4" fill="#456b55"/>`).join('')}</svg><div class="chart-legend" style="font-size:11px;color:var(--muted)">- - - ${t('متوسط WHO','WHO median')} · ● ${t('طفلك','Your child')} (${t('الأشهر','months')})</div><div class="info">${t('للعرض فقط وليس تشخيصاً. الأطفال الأصحاء يقعون في نطاق واسع حول المتوسط. ناقش القياسات مع طبيبك.','For display only, not a diagnosis. Healthy children fall in a wide range around the median. Discuss measurements with your doctor.')}${!pts.length?' '+t('أضف قياس وزن من صفحة الصحة.','Add a weight on the Health page.'):''}</div>`}
+ el.innerHTML=`<svg viewBox="0 0 340 175" style="width:100%;direction:ltr" role="img" aria-label="${t('مخطط الوزن','Weight chart')}"><g stroke="var(--line)" font-size="8" fill="var(--muted)">${[4,8,12,16].map(w=>`<line x1="34" x2="330" y1="${Y(w)}" y2="${Y(w)}"/><text x="2" y="${Y(w)+3}" stroke="none">${w} kg</text>`).join('')}${[0,6,12,18,24].map(m=>`<text x="${X(m)-4}" y="168" stroke="none">${m}</text>`).join('')}</g><polyline fill="none" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="2" points="${md.map((w,i)=>X(i).toFixed(1)+','+Y(w).toFixed(1)).join(' ')}"/>${pts.length>1?`<polyline fill="none" stroke="#456b55" stroke-width="2.5" points="${ln}"/>`:''}${pts.map(q=>`<circle cx="${X(q.m)}" cy="${Y(q.w)}" r="4" fill="#456b55"/>`).join('')}</svg><div class="chart-legend" style="font-size:11px;color:var(--muted)">- - - ${t('خط مرجعي توضيحي','illustrative reference')} · ● ${t('طفلك','Your child')} (${t('الأشهر','months')})</div><div class="info">${t('خط توضيحي للمقارنة فقط؛ ليس منحنى WHO رسمياً ولا يحسب درجات Z أو المئينات. لا تستخدمه للتشخيص، وناقش القياسات مع طبيب الأطفال.','Illustrative comparison only; this is not an official WHO growth chart and does not calculate z-scores or percentiles. Do not use it for diagnosis; discuss measurements with your pediatrician.')}${!pts.length?' '+t('أضف قياس وزن من صفحة الصحة.','Add a weight on the Health page.'):''}</div>`}
 function mini(k){const h=$('mini'+k[0].toUpperCase()+k.slice(1)),c=MN[k],two=c.length>4;ens();
  h.innerHTML=`<div class="card" style="margin-top:14px"><h3>${t(c[0],c[1])}</h3><div class="formgrid" style="grid-template-columns:${two?'1fr 1fr':'1fr'}"><input class="mini-in" id="${k}A" placeholder="${t(c[2],c[3])}" aria-label="${t(c[2],c[3])}">${two?`<input class="mini-in" id="${k}B" placeholder="${t(c[4],c[5])}" aria-label="${t(c[4],c[5])}">`:''}</div><div class="form-actions"><button class="btn small" onclick="miniAdd('${k}')">${t('إضافة','Add')}</button></div>${state[k].map(x=>`<div class="list-row"><div class="grow"><strong>${esc(x.a)}</strong><small>${k==='contacts'?`<a href="tel:${esc(String(x.b).replace(/[^\d+]/g,''))}">${esc(x.b)}</a>`:esc(x.b||'')}</small></div><button class="btn light small" onclick="miniDel('${k}','${x.id}')" aria-label="${t('حذف','Delete')}">×</button></div>`).join('')}</div>`}
 window.miniAdd=k=>{const a=$(k+'A').value.trim(),bb=$(k+'B');if(!a)return;state[k].push({id:uid(),a,b:bb?bb.value.trim():'',date:todayKey()});save();mini(k)};
@@ -339,6 +345,15 @@ const _rh2=renderHome;renderHome=function(){_rh2();all()};
 const _g2=go;go=function(p){_g2(p);all()};
 all();
 })();
+</script>
+<script>
+// Register the app-shell worker only on secure origins (HTTPS or localhost).
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .catch(error => console.warn("Baby World offline mode could not be enabled:", error));
+  });
+}
 </script>
 </body>
 </html>

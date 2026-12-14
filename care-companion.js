@@ -138,9 +138,17 @@
     const oldSetLanguage=setLanguage;
     setLanguage=function(next){oldSetLanguage(next);render();};
   }
-  ['qlog','homeX'].forEach(id=>{
+  ['qlog','homeX','miniAllergies','miniMeds'].forEach(id=>{
     const el=document.getElementById(id);
     if(el)el.addEventListener('click',()=>Promise.resolve().then(render));
   });
+  if(typeof window.qLog==='function'){
+    const oldQuickLog=window.qLog;
+    window.qLog=async function(k){await oldQuickLog(k);render();};
+  }
+  if(typeof window.qDel==='function'){
+    const oldQuickDelete=window.qDel;
+    window.qDel=function(id){oldQuickDelete(id);render();};
+  }
   render();
 })();

@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "عالم طفلي | Baby World",
+  "short_name": "عالم طفلي",
+  "description": "رفيق الوالدين لمتابعة أنشطة الطفل ونموه وتغذيته ونومه من الولادة حتى 24 شهراً.",
+  "lang": "ar",
+  "dir": "auto",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f7f7f1",
+  "theme_color": "#f7f7f1",
+  "categories": ["health", "lifestyle", "parenting"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

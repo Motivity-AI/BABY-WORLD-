@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Baby World</title>
+  <rect width="512" height="512" rx="112" fill="#263a32"/>
+  <circle cx="256" cy="226" r="126" fill="#dce9dc"/>
+  <path d="M256 336c-18-30-87-82-87-139 0-38 28-67 64-67 25 0 43 14 53 34 10-20 28-34 53-34 36 0 64 29 64 67 0 57-69 109-87 139z" fill="#789783"/>
+  <path d="M256 369c-4-55 5-94 35-133" fill="none" stroke="#f4e8b9" stroke-width="16" stroke-linecap="round"/>
+  <path d="M288 266c-32-4-52-21-58-51 31-2 52 15 58 51z" fill="#f4d8c7"/>
+  <path d="M256 369c-24-26-50-34-77-28 11 27 36 39 77 28z" fill="#f4d8c7"/>
+  <text x="256" y="438" fill="#f7f7f1" font-family="Arial,sans-serif" font-size="34" font-weight="700" text-anchor="middle">BABY WORLD</text>
+</svg>
